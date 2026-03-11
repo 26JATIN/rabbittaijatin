@@ -6,6 +6,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      // Dev proxy: forwards all /api/* requests to the local backend.
+      // No VITE_API_URL env needed — App.jsx uses relative paths in all envs.
       '/api': {
         target: 'http://localhost:4000',
         changeOrigin: true,

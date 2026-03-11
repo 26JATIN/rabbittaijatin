@@ -23,6 +23,8 @@ services:
     build:
       context: ./frontend
       args:
+        # Empty string → VITE_API_URL is "" → App.jsx uses relative paths
+        # → nginx proxy handles /api/* internally. No localhost hardcoding.
         VITE_API_URL: ""
     container_name: rabbitai-frontend
     ports:

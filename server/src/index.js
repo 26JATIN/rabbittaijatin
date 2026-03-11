@@ -22,9 +22,20 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms'))
 
 // ── Security Middleware ─────────────────────────────────────────
 app.use(helmet());
+
+// CORS — supports a single origin or comma-separated list via CORS_ORIGIN env var.
+// In production behind nginx, set CORS_ORIGIN to your domain (e.g. https://yourdomain.com).
+// Falls back to '*' only for local dev convenience.
+const rawOrigin = process.env.CORS_ORIGIN || '*';
+const corsOrigins = rawOrigin === '*'
+  ? '*'
+  : rawOrigin.split(',').map((o) => o.trim());
+
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || '*',
+  origin: corsOrigins,
   methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+  credentials: corsOrigins !== '*',
 }));
 
 // Rate limiter: 100 requests per 15 minutes per IP

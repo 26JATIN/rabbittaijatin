@@ -8,7 +8,11 @@ import SettingsPanel from './components/SettingsPanel';
 import { loadSettings } from './utils/settingsStorage';
 import { useFileUpload } from './hooks/useFileUpload';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+// In Docker/production, VITE_API_URL is "" so all /api/* calls are
+// relative and handled by the nginx proxy.  In local dev (npm run dev),
+// Vite's proxy config forwards /api/* to localhost:4000 transparently,
+// so we also use a relative base — no explicit URL needed either way.
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 function App() {
   const { file, preview, error: fileError, fileInputRef, validateAndSet, removeFile, formatSize } = useFileUpload();
